@@ -3,59 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security Awareness Notice | Emmar Gifts</title>
+  <title>Checkout | Emmar Gifts</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
 </head>
-<body class="awareness-body">
+<body>
 
-  <div class="awareness-card">
-    <div class="awareness-icon">🛡️</div>
-    <h1>This was a Simulated Phishing Test</h1>
-    <p class="subtitle">
-      You clicked a link as part of a <strong>security awareness exercise</strong> conducted by your organisation's IT / Security team. No real purchase was made and no personal data was collected.
-    </p>
-
-    <div class="alert-box">
-      <h3>What just happened?</h3>
-      <ul>
-        <li>This website is a <strong>simulated phishing page</strong> — not a real store.</li>
-        <li>It was designed to look convincing to test your awareness of phishing tactics.</li>
-        <li>Your click has been logged for training purposes only.</li>
-        <li>No credentials, payment info, or personal data were captured.</li>
-      </ul>
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🎁</div>
+      <span class="logo-text">Emmar <span>Gifts</span></span>
     </div>
-
-    <div class="tips-grid">
-      <div class="tip-item">
-        <div class="tip-icon">🔍</div>
-        <h4>Check the URL</h4>
-        <p>Always verify the domain before clicking. Slight misspellings (emmar vs emaar) are a classic tactic.</p>
-      </div>
-      <div class="tip-item">
-        <div class="tip-icon">📧</div>
-        <h4>Question the Source</h4>
-        <p>If a link arrived by email or message, verify the sender's address matches official domains.</p>
-      </div>
-      <div class="tip-item">
-        <div class="tip-icon">🔒</div>
-        <h4>HTTPS ≠ Safe</h4>
-        <p>A padlock icon only means the connection is encrypted — it does not mean the site is legitimate.</p>
-      </div>
-      <div class="tip-item">
-        <div class="tip-icon">🚩</div>
-        <h4>Spot the Urgency</h4>
-        <p>Phishing pages often use urgent CTAs like "limited stock" or "order now" to bypass critical thinking.</p>
-      </div>
-    </div>
-
-    <div class="awareness-footer-note">
-      This simulation was conducted as part of an authorised security awareness programme.<br />
-      Emmar Gifts is not a real store and is not affiliated with Emaar Properties PJSC.<br />
-      If you have questions, contact your IT Security team.
-    </div>
+    <nav>
+      <a href="index.html">Continue Shopping</a>
+    </nav>
   </div>
+</header>
 
+<!-- ── CHECKOUT ── -->
+<section class="checkout-section">
+  <div class="checkout-layout">
+
+    <!-- ── LEFT: FORM ── -->
+    <div class="checkout-form-col">
+      <form id="checkoutForm" onsubmit="return handleSubmit(event)">
+
+        <!-- Contact -->
+        <div class="checkout-block">
+          <h3>Contact Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" name="fullname" placeholder="Ahmed Al Maktoum" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="ahmed@company.ae" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+971 50 000 0000" required />
+          </div>
+        </div>
+
+        <!-- Shipping -->
+        <div class="checkout-block">
+          <h3>Shipping Address</h3>
+          <div class="form-group">
+            <label>Street Address</label>
+            <input type="text" name="address" placeholder="Sheikh Zayed Road, Tower 42" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" name="city" placeholder="Dubai" required />
+            </div>
+            <div class="form-group">
+              <label>Emirate</label>
+              <select name="emirate" required>
+                <option value="">Select</option>
+                <option>Dubai</option>
+                <option>Abu Dhabi</option>
+                <option>Sharjah</option>
+                <option>Ajman</option>
+                <option>Ras Al Khaimah</option>
+                <option>Fujairah</option>
+                <option>Umm Al Quwain</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>PO Box / Zip Code</label>
+            <input type="text" name="zip" placeholder="00000" />
+          </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-block">
+          <h3>Payment Details</h3>
+          <div class="payment-tabs">
+            <button type="button" class="pay-tab active" onclick="switchPay(this, 'card')">Credit / Debit Card</button>
+            <button type="button" class="pay-tab" onclick="switchPay(this, 'transfer')">Bank Transfer</button>
+          </div>
+
+          <div id="pay-card">
+            <div class="form-group">
+              <label>Cardholder Name</label>
+              <input type="text" name="cardname" placeholder="AHMED AL MAKTOUM" required />
+            </div>
+            <div class="form-group">
+              <label>Card Number</label>
+              <input type="text" name="cardnumber" placeholder="4242 4242 4242 4242" maxlength="19" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry</label>
+                <input type="text" name="expiry" placeholder="MM / YY" maxlength="7" required />
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" name="cvv" placeholder="•••" maxlength="4" required />
+              </div>
+            </div>
+          </div>
+
+          <div id="pay-transfer" style="display:none;">
+            <div class="bank-info-box">
+              <p><strong>Emmar Gifts FZE</strong></p>
+              <p>Emirates NBD — 01234567890</p>
+              <p>IBAN: AE12 0123 4567 8901 2345 678</p>
+              <p class="bank-note">Use your order number as the payment reference. Your order will be confirmed once payment is verified (1–2 business days).</p>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary checkout-submit">
+          Place Order — AED 4,200
+        </button>
+
+        <div class="checkout-secure">
+          <span>🔒</span> SSL-encrypted checkout. Your data is protected.
+        </div>
+      </form>
+    </div>
+
+    <!-- ── RIGHT: ORDER SUMMARY ── -->
+    <div class="checkout-summary-col">
+      <div class="order-summary-card">
+        <h3>Order Summary</h3>
+        <div class="summary-item">
+          <div class="summary-item-left">
+            <div class="summary-thumb">⌚</div>
+            <div>
+              <div class="summary-name">Executive Swiss Timepiece</div>
+              <div class="summary-meta">Free gift wrap</div>
+            </div>
+          </div>
+          <div class="summary-price">AED 4,200</div>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row"><span>Subtotal</span><span>AED 4,200</span></div>
+        <div class="summary-row"><span>Shipping</span><span class="free-tag">FREE</span></div>
+        <div class="summary-row"><span>VAT (5%)</span><span>AED 200</span></div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span>AED 4,400</span>
+        </div>
+
+        <div class="summary-badges">
+          <div>🔒 Secure Payment</div>
+          <div>🚚 Free Delivery</div>
+          <div>↩️ Easy Returns</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy" style="margin:0;">&copy; 2024 Emmar Gifts. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+function switchPay(btn, method) {
+  document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pay-card').style.display = method === 'card' ? 'block' : 'none';
+  document.getElementById('pay-transfer').style.display = method === 'transfer' ? 'block' : 'none';
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  window.location.href = '503.html';
+  return false;
+}
+</script>
 </body>
 </html>
