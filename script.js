@@ -1,5 +1,5 @@
 function goAwareness() {
-  window.location.href = 'awareness.html';
+  window.location.href = 'checkout.html';
 }
 
 function handleSubmit(e) {
